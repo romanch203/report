@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Syrup Project — Scientific Journal (Auto-generated)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Syrup Project — Scientific Journal (Auto-generated)</h1>
+    <p class="muted">Generated 2026-04-04 03:17:04</p>
+    <p>Best docking pair in current logs: pullulanase + maltose (-6.184 kcal/mol).</p>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#docking">Docking</a>
+      <a href="#md">Molecular Dynamics</a>
+      <a href="#setup">Setup</a>
+      <a href="#inventory">Inventory</a>
+      <a href="#artifacts">Artifacts</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview">
+      <h2>Overview</h2>
+      <ul>
+        <li>Docking pairs parsed: 36 (expected 36)</li>
+        <li>Zero/positive affinities found: 12 (these often indicate a grid/box issue or a failed docking run)</li>
+      </ul>
+      <p class="note">
+        Note: This page is built from the existing CSV/log outputs in this workspace. If you re-run docking or MD analysis,
+        rebuild this journal to update results.
+      </p>
+    </section>
+
+    <section id="docking">
+      <h2>Docking Results (AutoDock Vina)</h2>
+      <h3>Top 10 (most negative = best)</h3>
+      <div class="table-wrap"><table><thead><tr><th>Enzyme</th><th>Sugar</th><th>Affinity (kcal/mol)</th></tr></thead><tbody><tr><td>pullulanase</td><td>maltose</td><td>-6.184</td></tr><tr><td>pullulanase</td><td>lactose</td><td>-6.180</td></tr><tr><td>pullulanase</td><td>sucrose</td><td>-5.822</td></tr><tr><td>beta_galactosidase</td><td>glucose</td><td>-5.132</td></tr><tr><td>pullulanase</td><td>galactose</td><td>-5.114</td></tr><tr><td>beta_galactosidase</td><td>galactose</td><td>-5.095</td></tr><tr><td>pullulanase</td><td>glucose</td><td>-4.923</td></tr><tr><td>pullulanase</td><td>fructose</td><td>-4.861</td></tr><tr><td>beta_galactosidase</td><td>fructose</td><td>-4.750</td></tr><tr><td>beta_galactosidase</td><td>lactose</td><td>-4.565</td></tr></tbody></table></div>
+
+      <h3>Best ligand per enzyme</h3>
+      <div class="table-wrap"><table><thead><tr><th>Enzyme</th><th>Best sugar</th><th>Affinity (kcal/mol)</th></tr></thead><tbody><tr><td>alpha_amylase</td><td>maltose</td><td>-4.540</td></tr><tr><td>glucoamylase</td><td>fructose</td><td>0.000</td></tr><tr><td>beta_amylase</td><td>fructose</td><td>-0.810</td></tr><tr><td>pullulanase</td><td>maltose</td><td>-6.184</td></tr><tr><td>glucose_isomerase</td><td>fructose</td><td>0.000</td></tr><tr><td>beta_galactosidase</td><td>glucose</td><td>-5.132</td></tr></tbody></table></div>
+
+      <h3>Full matrix (enzyme × sugar)</h3>
+      <div class="table-wrap"><table><thead><tr><th>Enzyme/Sugar</th><th>glucose</th><th>fructose</th><th>galactose</th><th>maltose</th><th>lactose</th><th>sucrose</th></tr></thead><tbody><tr><td>alpha_amylase</td><td>-3.808</td><td>-3.608</td><td>-4.144</td><td>-4.54</td><td>-4.536</td><td>-4.343</td></tr><tr><td>glucoamylase</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>beta_amylase</td><td>-0.7667</td><td>-0.8103</td><td>-0.6552</td><td>-0.715</td><td>-0.6131</td><td>-0.6454</td></tr><tr><td>pullulanase</td><td>-4.923</td><td>-4.861</td><td>-5.114</td><td>-6.184</td><td>-6.18</td><td>-5.822</td></tr><tr><td>glucose_isomerase</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>beta_galactosidase</td><td>-5.132</td><td>-4.75</td><td>-5.095</td><td>-4.502</td><td>-4.565</td><td>-4.518</td></tr></tbody></table></div>
+
+      <p class="note">
+        If an enzyme shows 0.0 for all ligands, it’s a strong hint the grid center/box is not covering the binding site.
+        The grid centers in configs were updated from computed catalytic centers, but the logs/CSV will only change after re-docking.
+      </p>
+    </section>
+
+    <section id="md">
+      <h2>Molecular Dynamics Summary (GROMACS)</h2>
+      <p class="muted">Plots are generated from the existing .xvg files.</p>
+
+      <h3>Summary statistics</h3>
+      <div class="table-wrap"><table><thead><tr><th>metric</th><th>mean</th><th>std</th><th>min</th><th>max</th><th>last</th><th>n</th></tr></thead><tbody><tr><td>rmsd.xvg</td><td>0.11092116831683167</td><td>0.018280924472154573</td><td>0.0005005</td><td>0.127183</td><td>0.1189826</td><td>101.0</td></tr><tr><td>gyrate.xvg</td><td>3.3523150495049507</td><td>0.00959090830042974</td><td>3.31</td><td>3.36748</td><td>3.34684</td><td>101.0</td></tr><tr><td>temperature.xvg</td><td>299.97784576237626</td><td>0.8067095605005036</td><td>297.1008</td><td>302.098785</td><td>298.709534</td><td>101.0</td></tr></tbody></table></div>
+
+      <h3>Figures</h3>
+      <figure>
+        <img src="assets/rmsd.png" alt="RMSD plot" />
+        <figcaption>Backbone RMSD over time.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gyrate.png" alt="Radius of gyration plot" />
+        <figcaption>Radius of gyration over time.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/temperature.png" alt="Temperature plot" />
+        <figcaption>Temperature over time (NVT).</figcaption>
+      </figure>
+    </section>
+
+    <section id="setup">
+      <h2>Docking Setup</h2>
+
+      <h3>Grid box parameters (from configs/)</h3>
+      <div class="table-wrap"><table><thead><tr><th>enzyme</th><th>center_x</th><th>center_y</th><th>center_z</th><th>size_x</th><th>size_y</th><th>size_z</th><th>exhaustiveness</th></tr></thead><tbody><tr><td>alpha_amylase</td><td>15.2</td><td>44.8</td><td>22.1</td><td>20</td><td>20</td><td>20</td><td>8</td></tr><tr><td>glucoamylase</td><td>35.554</td><td>13.757</td><td>8.51</td><td>18</td><td>18</td><td>18</td><td>8</td></tr><tr><td>beta_amylase</td><td>45.1</td><td>12.5</td><td>30.2</td><td>22</td><td>22</td><td>22</td><td>8</td></tr><tr><td>pullulanase</td><td>28.4</td><td>-5.1</td><td>14.8</td><td>25</td><td>25</td><td>25</td><td>8</td></tr><tr><td>glucose_isomerase</td><td>32.822</td><td>33.915</td><td>58.396</td><td>15</td><td>15</td><td>15</td><td>8</td></tr><tr><td>beta_galactosidase</td><td>-20.1</td><td>15.4</td><td>42.8</td><td>20</td><td>20</td><td>20</td><td>8</td></tr></tbody></table></div>
+
+      <h3>Computed catalytic centers (from logs/calculated_coordinates.csv)</h3>
+      <div class="table-wrap"><table><thead><tr><th>enzyme</th><th>Center_X</th><th>Center_Y</th><th>Center_Z</th></tr></thead><tbody><tr><td>alpha_amylase</td><td>35.492</td><td>12.806</td><td>14.629</td></tr><tr><td>glucoamylase</td><td>35.554</td><td>13.757</td><td>8.51</td></tr><tr><td>beta_amylase</td><td>3.608</td><td>35.587</td><td>24.544</td></tr><tr><td>pullulanase</td><td>-7.135</td><td>-0.008</td><td>11.741</td></tr><tr><td>glucose_isomerase</td><td>32.822</td><td>33.915</td><td>58.396</td></tr><tr><td>beta_galactosidase</td><td>-10.027</td><td>-4.049</td><td>-7.989</td></tr></tbody></table></div>
+
+      <h3>Recommended citations</h3>
+      <ul>
+        <li>AutoDock Vina 1.2.x: Eberhardt et al., J. Chem. Inf. Model. (2021), DOI: 10.1021/acs.jcim.1c00203</li>
+        <li>AutoDock Vina (original): Trott & Olson, J. Comput. Chem. (2010), DOI: 10.1002/jcc.21334</li>
+        <li>GROMACS: Abraham et al., SoftwareX (2015), DOI: 10.1016/j.softx.2015.06.001</li>
+      </ul>
+    </section>
+
+    <section id="inventory">
+      <h2>Project Inventory</h2>
+      <ul>
+        <li>Total files indexed: 197</li>
+        <li>Total size indexed: 1410.20 MB</li>
+      </ul>
+
+      <h3>File types (count + size)</h3>
+      <div class="table-wrap"><table><thead><tr><th>ext</th><th>count</th><th>size (MB)</th></tr></thead><tbody><tr><td>.pdbqt</td><td>48</td><td>5.29</td></tr><tr><td>.log</td><td>40</td><td>1.24</td></tr><tr><td>.pdb</td><td>16</td><td>75.89</td></tr><tr><td>.py</td><td>12</td><td>0.03</td></tr><tr><td>.gro</td><td>8</td><td>73.25</td></tr><tr><td>.pyc</td><td>8</td><td>0.04</td></tr><tr><td>.conf</td><td>6</td><td>0.00</td></tr><tr><td>.cpt</td><td>6</td><td>30.22</td></tr><tr><td>.mdp</td><td>6</td><td>0.02</td></tr><tr><td>.sdf</td><td>6</td><td>0.02</td></tr><tr><td>.csv</td><td>5</td><td>0.00</td></tr><tr><td>.tpr</td><td>5</td><td>40.83</td></tr><tr><td>.edr</td><td>4</td><td>0.58</td></tr><tr><td>.itp</td><td>4</td><td>4.94</td></tr><tr><td>.png</td><td>4</td><td>0.60</td></tr><tr><td>.sh</td><td>4</td><td>0.00</td></tr><tr><td>.1#</td><td>3</td><td>0.01</td></tr><tr><td>.trr</td><td>3</td><td>1019.63</td></tr><tr><td>.xvg</td><td>3</td><td>0.01</td></tr><tr><td>.xtc</td><td>2</td><td>157.59</td></tr><tr><td>.2#</td><td>1</td><td>0.00</td></tr><tr><td>.md</td><td>1</td><td>0.00</td></tr><tr><td>.top</td><td>1</td><td>0.00</td></tr><tr><td>.topsmbxi3</td><td>1</td><td>0.00</td></tr></tbody></table></div>
+
+      <p class="note">Full inventory CSV: <a href="assets/file_inventory.csv">file_inventory.csv</a></p>
+    </section>
+
+    <section id="artifacts">
+      <h2>Artifacts (download)</h2>
+      <ul>
+        <li><a href="assets/master_results.csv">master_results.csv</a></li>
+        <li><a href="assets/detailed_docking_report.csv">detailed_docking_report.csv</a></li>
+        <li><a href="assets/final_syrup_matrix.csv">final_syrup_matrix.csv</a></li>
+        <li><a href="assets/docking_summary.md">docking_summary.md</a></li>
+        <li><a href="assets/md_summary.csv">md_summary.csv</a></li>
+        <li><a href="assets/calculated_coordinates.csv">calculated_coordinates.csv</a></li>
+        <li><a href="assets/file_inventory.csv">file_inventory.csv</a></li>
+      </ul>
+
+      <p class="note">
+        To regenerate everything (CSVs + plots + this journal): run <code>python -m scripts.generate_all</code> from the project root.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Auto-generated from the Syrup_Project workspace.</p>
+  </footer>
+</body>
+</html>
